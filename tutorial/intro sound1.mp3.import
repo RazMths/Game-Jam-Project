@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c420v14nb0xne"
+path="res://.godot/imported/intro sound1.mp3-d701d6890806f7201b225e39eb7f1c11.mp3str"
+
+[deps]
+
+source_file="res://tutorial/intro sound1.mp3"
+dest_files=["res://.godot/imported/intro sound1.mp3-d701d6890806f7201b225e39eb7f1c11.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

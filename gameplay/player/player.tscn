@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://oy67rn0cumj3"]
+
+[ext_resource type="Script" uid="uid://csx8oedxtsdyy" path="res://gameplay/player/player.gd" id="1_5mj4t"]
+[ext_resource type="PackedScene" uid="uid://dieq0euv7qjse" path="res://effects/echo/echo_wave.tscn" id="2_jrrtc"]
+[ext_resource type="Texture2D" uid="uid://drfv0ixwmcret" path="res://gameplay/player/الانميشن/وقوف/الولد الابيض.png" id="2_nhaih"]
+[ext_resource type="Texture2D" uid="uid://dhqskm6jhbnkh" path="res://gameplay/player/الانميشن/الموت/1.png" id="3_1s11d"]
+[ext_resource type="Texture2D" uid="uid://cygkt0o1qtgab" path="res://gameplay/player/الانميشن/الموت/2.png" id="4_h5ja2"]
+[ext_resource type="Texture2D" uid="uid://cwpmecveq3hhs" path="res://gameplay/player/الانميشن/الركض/1.png" id="4_jrrtc"]
+[ext_resource type="Texture2D" uid="uid://dst4tjqx3jsny" path="res://gameplay/player/الانميشن/الركض/2.png" id="5_8munr"]
+[ext_resource type="Texture2D" uid="uid://mq3a6biyfdsp" path="res://gameplay/player/الانميشن/قفز/2.png" id="5_crptq"]
+[ext_resource type="Texture2D" uid="uid://skeufku1f6kp" path="res://gameplay/player/الانميشن/الموت/3.png" id="5_erkgg"]
+[ext_resource type="Texture2D" uid="uid://b7pv7v3lg0w0l" path="res://gameplay/player/الانميشن/الركض/3.png" id="6_8o5op"]
+[ext_resource type="Texture2D" uid="uid://clxgjjkhpujqu" path="res://gameplay/player/الانميشن/الركض/4.png" id="7_crptq"]
+[ext_resource type="AudioStream" uid="uid://cmtcvxo6b75t6" path="res://assets/audio/walking echo.wav" id="9_8o5op"]
+[ext_resource type="AudioStream" uid="uid://deqs01rygyv8u" path="res://assets/audio/echo jump.wav" id="10_8o5op"]
+[ext_resource type="AudioStream" uid="uid://b0bosi4co7t26" path="res://assets/audio/echo dash.wav" id="11_crptq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_65n15"]
+size = Vector2(12, 56)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ajdtp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1s11d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h5ja2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_erkgg")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nhaih")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("5_crptq")
+}],
+"loop": 0,
+"name": &"jamp",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 0.8,
+"texture": ExtResource("4_jrrtc")
+}, {
+"duration": 0.8,
+"texture": ExtResource("5_8munr")
+}, {
+"duration": 0.8,
+"texture": ExtResource("6_8o5op")
+}, {
+"duration": 0.8,
+"texture": ExtResource("7_crptq")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.5
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=891439576]
+script = ExtResource("1_5mj4t")
+JUMP_VELOCITY = -470.0
+GRAVITY = 1200.0
+SHAKE_INTENSITY = 5.0
+CAMERA_FOLLOW_SPEED = 0.0
+DASH_COLOR = Color(1.152, 0.50977486, 0.6050993, 1)
+wave_scene = ExtResource("2_jrrtc")
+
+[node name="Colli" type="CollisionShape2D" parent="." unique_id=282876629]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_65n15")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1597177720]
+texture_filter = 1
+position = Vector2(-1, 0)
+scale = Vector2(0.115, 0.115)
+sprite_frames = SubResource("SpriteFrames_ajdtp")
+animation = &"die"
+
+[node name="wk audio" type="AudioStreamPlayer2D" parent="." unique_id=1614566273]
+stream = ExtResource("9_8o5op")
+max_polyphony = 3
+
+[node name="jp audio" type="AudioStreamPlayer2D" parent="." unique_id=1678676974]
+stream = ExtResource("10_8o5op")
+pitch_scale = 1.03
+max_polyphony = 2
+
+[node name="dh audio" type="AudioStreamPlayer2D" parent="." unique_id=219517941]
+position = Vector2(23, 0)
+stream = ExtResource("11_crptq")
+volume_db = -8.01
+pitch_scale = 1.35
+max_polyphony = 3

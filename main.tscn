@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://chunypk5a35q8"]
 
-[ext_resource type="PackedScene" uid="uid://bi32pe66qa6dy" path="res://scene for testing/ground.tscn" id="1_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://c7krkrlq72r2r" path="res://word/تكتشر/الخلفيات الرائيسيه/الخلفيه الرائيسيه.png" id="1_lquwl"]
-[ext_resource type="PackedScene" uid="uid://oy67rn0cumj3" path="res://Player/Characters/player.tscn" id="2_h2yge"]
-[ext_resource type="Texture2D" uid="uid://cvsjodrqp0mdo" path="res://word/تكتشر/الخلفيات الرائيسيه/الشباك.png" id="3_efxa6"]
-[ext_resource type="PackedScene" uid="uid://blftmxdlk301y" path="res://power_up.tscn" id="4_1bvp3"]
+[ext_resource type="Script" path="res://gameplay/camera/cursor_camera.gd" id="cursor_camera"]
+[ext_resource type="PackedScene" uid="uid://bi32pe66qa6dy" path="res://gameplay/world/ground.tscn" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://c7krkrlq72r2r" path="res://assets/world/تكتشر/الخلفيات الرائيسيه/الخلفيه الرائيسيه.png" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://oy67rn0cumj3" path="res://gameplay/player/player.tscn" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cvsjodrqp0mdo" path="res://assets/world/تكتشر/الخلفيات الرائيسيه/الشباك.png" id="3_efxa6"]
+[ext_resource type="PackedScene" uid="uid://blftmxdlk301y" path="res://gameplay/pickups/power_up.tscn" id="4_1bvp3"]
 [ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://effects/echo/echo_mask.gdshader" id="5_272bh"]
-[ext_resource type="PackedScene" uid="uid://cwplhe37nno1a" path="res://ghost.tscn" id="5_lquwl"]
-[ext_resource type="Texture2D" uid="uid://cr4a7l6uwvpyq" path="res://word/تكتشر/الخلفيات الرائيسيه/الباب.png" id="7_kek77"]
+[ext_resource type="PackedScene" uid="uid://cwplhe37nno1a" path="res://gameplay/enemies/ghost.tscn" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cr4a7l6uwvpyq" path="res://assets/world/تكتشر/الخلفيات الرائيسيه/الباب.png" id="7_kek77"]
 [ext_resource type="Script" uid="uid://dpdv05w6ismep" path="res://gameplay/transitions/room_transition.gd" id="8_efxa6"]
-[ext_resource type="Texture2D" uid="uid://d2p42gqm5rur6" path="res://word/تكتشر/اساس/صنودق1.png" id="8_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://c5a8qjdanhsor" path="res://اتنا.png" id="10_dg77c"]
-[ext_resource type="Script" uid="uid://cp8asxtlncp0b" path="res://sprite_2d_3.gd" id="10_w48qg"]
-[ext_resource type="Script" uid="uid://coq2042tc5jfc" path="res://tuto/tutNode.gd" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://d2p42gqm5rur6" path="res://assets/world/تكتشر/اساس/صنودق1.png" id="8_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://c5a8qjdanhsor" path="res://assets/ui/fear_meter.png" id="10_dg77c"]
+[ext_resource type="Script" uid="uid://cp8asxtlncp0b" path="res://gameplay/world/final_exit.gd" id="10_w48qg"]
+[ext_resource type="Script" uid="uid://coq2042tc5jfc" path="res://tutorial/echo_controller.gd" id="11_efxa6"]
 [ext_resource type="Shader" uid="uid://c6acsp4fu0vx0" path="res://gameplay/transitions/transition.gdshader" id="13_vivmo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vfm02"]
@@ -166,6 +167,7 @@ scale = Vector2(4.5875163, 4.2881656)
 
 [node name="Camera2D" type="Camera2D" parent="level1" unique_id=616888279]
 position = Vector2(4, -125)
+script = ExtResource("cursor_camera")
 
 [node name="صندوق" type="Node2D" parent="level1" unique_id=476752832]
 
@@ -323,6 +325,7 @@ scale = Vector2(6.001601, 7.272723)
 [node name="Camera2D2" type="Camera2D" parent="level2" unique_id=166993089]
 position = Vector2(-1891, -374)
 scale = Vector2(1, 1.0000002)
+script = ExtResource("cursor_camera")
 
 [node name="صندوق" type="Node2D" parent="level2" unique_id=974449203]
 
@@ -355,6 +358,7 @@ scale = Vector2(0.1666222, 0.1375001)
 [node name="Camera2D3" type="Camera2D" parent="level3" unique_id=2103061501]
 position = Vector2(2682.3408, -4218.4063)
 scale = Vector2(6.001601, 7.2727222)
+script = ExtResource("cursor_camera")
 
 [node name="SpawnPoint4" type="Marker2D" parent="level3/Camera2D3" unique_id=1078376491]
 position = Vector2(1247, -109)
@@ -694,6 +698,7 @@ texture = ExtResource("1_lquwl")
 
 [node name="Camera2D4" type="Camera2D" parent="level4" unique_id=131999018]
 position = Vector2(670, -1412)
+script = ExtResource("cursor_camera")
 
 [node name="SpawnPoint5" type="Marker2D" parent="level4/Camera2D4" unique_id=1026297439]
 position = Vector2(842, 710)
@@ -846,6 +851,7 @@ texture = ExtResource("1_lquwl")
 [node name="Camera2D5" type="Camera2D" parent="level5" unique_id=472976942]
 position = Vector2(2378, -1046)
 zoom = Vector2(0.6, 0.6)
+script = ExtResource("cursor_camera")
 
 [node name="صندوق" type="Node2D" parent="level5" unique_id=1677408144]
 
