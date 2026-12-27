@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dieq0euv7qjse"]
 
-[ext_resource type="Script" uid="uid://d1c5wulmm8utr" path="res://echo_wave.gd" id="1_o5kvl"]
+[ext_resource type="Script" uid="uid://d1c5wulmm8utr" path="res://effects/echo/echo_wave.gd" id="1_o5kvl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mtjga"]
 

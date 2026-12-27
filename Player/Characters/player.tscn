@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://oy67rn0cumj3"]
 
 [ext_resource type="Script" uid="uid://csx8oedxtsdyy" path="res://Player/Characters/player.gd" id="1_5mj4t"]
-[ext_resource type="PackedScene" uid="uid://dieq0euv7qjse" path="res://echo_wave.tscn" id="2_jrrtc"]
+[ext_resource type="PackedScene" uid="uid://dieq0euv7qjse" path="res://effects/echo/echo_wave.tscn" id="2_jrrtc"]
 [ext_resource type="Texture2D" uid="uid://drfv0ixwmcret" path="res://Player/Characters/الانميشن/وقوف/الولد الابيض.png" id="2_nhaih"]
 [ext_resource type="Texture2D" uid="uid://dhqskm6jhbnkh" path="res://Player/Characters/الانميشن/الموت/1.png" id="3_1s11d"]
 [ext_resource type="Texture2D" uid="uid://cygkt0o1qtgab" path="res://Player/Characters/الانميشن/الموت/2.png" id="4_h5ja2"]

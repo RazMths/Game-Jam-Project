@@ -1,20 +1,19 @@
 [gd_scene format=3 uid="uid://chunypk5a35q8"]
 
 [ext_resource type="PackedScene" uid="uid://bi32pe66qa6dy" path="res://scene for testing/ground.tscn" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://dqwfwg0cox5wc" path="res://test_node.gd" id="1_5vw27"]
 [ext_resource type="Texture2D" uid="uid://c7krkrlq72r2r" path="res://word/تكتشر/الخلفيات الرائيسيه/الخلفيه الرائيسيه.png" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://oy67rn0cumj3" path="res://Player/Characters/player.tscn" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://cvsjodrqp0mdo" path="res://word/تكتشر/الخلفيات الرائيسيه/الشباك.png" id="3_efxa6"]
 [ext_resource type="PackedScene" uid="uid://blftmxdlk301y" path="res://power_up.tscn" id="4_1bvp3"]
-[ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://echo_mask.gdshader" id="5_272bh"]
+[ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://effects/echo/echo_mask.gdshader" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://cwplhe37nno1a" path="res://ghost.tscn" id="5_lquwl"]
 [ext_resource type="Texture2D" uid="uid://cr4a7l6uwvpyq" path="res://word/تكتشر/الخلفيات الرائيسيه/الباب.png" id="7_kek77"]
-[ext_resource type="Script" uid="uid://dpdv05w6ismep" path="res://area_2d.gd" id="8_efxa6"]
+[ext_resource type="Script" uid="uid://dpdv05w6ismep" path="res://gameplay/transitions/room_transition.gd" id="8_efxa6"]
 [ext_resource type="Texture2D" uid="uid://d2p42gqm5rur6" path="res://word/تكتشر/اساس/صنودق1.png" id="8_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://c5a8qjdanhsor" path="res://اتنا.png" id="10_dg77c"]
 [ext_resource type="Script" uid="uid://cp8asxtlncp0b" path="res://sprite_2d_3.gd" id="10_w48qg"]
 [ext_resource type="Script" uid="uid://coq2042tc5jfc" path="res://tuto/tutNode.gd" id="11_efxa6"]
-[ext_resource type="Shader" uid="uid://c6acsp4fu0vx0" path="res://transition.gdshader" id="13_vivmo"]
+[ext_resource type="Shader" uid="uid://c6acsp4fu0vx0" path="res://gameplay/transitions/transition.gdshader" id="13_vivmo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vfm02"]
 radius = 41.0
@@ -33,7 +32,7 @@ shader_parameter/echo_positions = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 
 shader_parameter/echo_radii = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/echo_opacities = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/active_echoes_count = 0
-shader_parameter/glow_color = Color(1, 0.8552519, 0.8712497, 1)
+shader_parameter/glow_color = Color(0.25, 0.68, 0.82, 1)
 shader_parameter/echo_intensity = 1.6
 shader_parameter/ambient_darkness = 1.0
 
@@ -41,7 +40,7 @@ shader_parameter/ambient_darkness = 1.0
 shader = ExtResource("13_vivmo")
 shader_parameter/transition_size = 1.0
 shader_parameter/player_screen_pos = Vector2(0.5, 0.5)
-shader_parameter/overlay_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+shader_parameter/overlay_color = Color(0.008, 0.014, 0.027, 1)
 
 [node name="main" type="Node2D" unique_id=1916839064]
 
@@ -696,13 +695,6 @@ texture = ExtResource("1_lquwl")
 [node name="Camera2D4" type="Camera2D" parent="level4" unique_id=131999018]
 position = Vector2(670, -1412)
 
-[node name="Important Node" type="Node2D" parent="level4/Camera2D4" unique_id=876930830 node_paths=PackedStringArray("target_spawn", "target_camera")]
-position = Vector2(-673.99994, 2040)
-scale = Vector2(4.5875163, 4.2881646)
-script = ExtResource("1_5vw27")
-target_spawn = NodePath("../SpawnPoint5")
-target_camera = NodePath("../../../level5/Camera2D5")
-
 [node name="SpawnPoint5" type="Marker2D" parent="level4/Camera2D4" unique_id=1026297439]
 position = Vector2(842, 710)
 
@@ -935,6 +927,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Player" parent="." unique_id=891439576 node_paths=PackedStringArray("fear_progress_bar", "camera") instance=ExtResource("2_h2yge")]
 position = Vector2(-412, 135)
@@ -950,6 +943,3 @@ player = NodePath("../Player")
 [node name="ground" parent="." unique_id=1860495525 instance=ExtResource("1_0xm2m")]
 position = Vector2(-1325, -991)
 scale = Vector2(0.5600098, 1)
-
-[connection signal="body_entered" from="level1/باب/Sprite2D2/Area2D" to="level1/باب/Sprite2D2/Area2D" method="_on_body_entered"]
-[connection signal="body_entered" from="level4/الباب/Sprite2D3/Area2D" to="level4/Camera2D4/Important Node" method="_on_area_2d_body_entered"]

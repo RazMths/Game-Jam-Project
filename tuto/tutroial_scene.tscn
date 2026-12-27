@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://coq2042tc5jfc" path="res://tuto/tutNode.gd" id="1_sv0oy"]
 [ext_resource type="Script" uid="uid://bx7h38kk5vnwf" path="res://tuto/tutroial_scene.gd" id="1_vvkyc"]
 [ext_resource type="Texture2D" uid="uid://c83cg70xffq36" path="res://tuto/movement.png" id="3_0s4ki"]
-[ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://echo_mask.gdshader" id="3_21vcw"]
+[ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://effects/echo/echo_mask.gdshader" id="3_21vcw"]
 [ext_resource type="Texture2D" uid="uid://c7krkrlq72r2r" path="res://word/تكتشر/الخلفيات الرائيسيه/الخلفيه الرائيسيه.png" id="4_sv0oy"]
 [ext_resource type="Texture2D" uid="uid://cqr8drcf1d3ef" path="res://tuto/Move Forward.png" id="4_uqi76"]
 [ext_resource type="PackedScene" uid="uid://bx86mbs7q8ly8" path="res://tuto/ground for tutroial.tscn" id="4_y68h5"]

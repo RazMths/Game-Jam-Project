@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhin4rt5w4yec"]
 
 [ext_resource type="PackedScene" uid="uid://oy67rn0cumj3" path="res://Player/Characters/player.tscn" id="1_5d015"]
-[ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://echo_mask.gdshader" id="2_2ss5u"]
+[ext_resource type="Shader" uid="uid://d0hwf8w4dmms7" path="res://effects/echo/echo_mask.gdshader" id="2_2ss5u"]
 [ext_resource type="PackedScene" uid="uid://hns1tcs6vt8a" path="res://scene for testing/new_ground.tscn" id="3_2ss5u"]
 [ext_resource type="Script" uid="uid://dqwfwg0cox5wc" path="res://test_node.gd" id="4_ckrgq"]
 [ext_resource type="PackedScene" uid="uid://cwplhe37nno1a" path="res://ghost.tscn" id="5_touta"]
