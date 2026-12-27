@@ -8,16 +8,16 @@ uniform float screen_aspect = 1.777; // نسبة أبعاد الشاشة (16:9)
 uniform vec4 circle_color : source_color = vec4(0.3, 0.3, 0.3, 1.0); 
 
 void fragment() {
-    vec2 uv = UV;
-    // تصحيح الأبعاد لتظل الدائرة كروية
-    uv.x = (uv.x - circle_center.x) * screen_aspect + circle_center.x;
-    
-    float dist = distance(uv, circle_center);
-    
-    // ما داخل الدائرة يأخذ اللون المحدد، وما خارجه شفاف
-    if (dist < circle_size) {
-        COLOR = circle_color; // استخدام المتغير بدلاً من القيمة الثابتة
-    } else {
-        COLOR = vec4(0.0, 0.0, 0.0, 0.0); // باقي الشاشة شفاف
-    }
+	vec2 uv = UV;
+	// تصحيح الأبعاد لتظل الدائرة كروية
+	uv.x = (uv.x - circle_center.x) * screen_aspect + circle_center.x;
+	
+	float dist = distance(uv, circle_center);
+	
+	// ما داخل الدائرة يأخذ اللون المحدد، وما خارجه شفاف
+	if (dist < circle_size) {
+		COLOR = circle_color; // استخدام المتغير بدلاً من القيمة الثابتة
+	} else {
+		COLOR = vec4(0.0, 0.0, 0.0, 0.0); // باقي الشاشة شفاف
+	}
 }
